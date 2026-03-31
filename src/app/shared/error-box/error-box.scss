@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  color: var(--color-danger-text);
+  font-size: var(--text-md);
+  padding: var(--space-md) 0;
+  background-color: var(--color-danger-bg);
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.message {
+  font-size: var(--text-lg);
+}

@@ -1,15 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
 :root {
-  --color-bg-primary: #1a1a18;
-  --color-bg-secondary: #222220;
-  --color-bg-hover: #2a2a28;
+  --color-bg-primary: #181816;
+  --color-bg-secondary: #2c2c28;
+  --color-bg-hover: #343430;
 
   --color-text-primary: #f0efe8;
   --color-text-secondary: #9e9e99;
   --color-text-tertiary: #6b6b66;
 
-  --color-border: #2e2e2c;
-  --color-border-light: #262624;
+  --color-border: #484844;
+  --color-border-light: #3a3a36;
+  --color-border-strong: #686864;
   --color-border-focus: #f0efe8;
 
   --color-success-bg: #27500a;
@@ -50,6 +51,7 @@
 
   --radius-sm: 4px;
   --radius-md: 6px;
+  --radius-xl: 8px;
   --radius-pill: 100px;
 
   --nav-height: 48px;

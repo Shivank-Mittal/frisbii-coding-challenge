@@ -1,0 +1,8 @@
+<input
+  id="search-input"
+  #input
+  class="search"
+  type="text"
+  [placeholder]="placeHolder()"
+  class="search-input"
+  (input)="onInputValueChange(input.value)" />
