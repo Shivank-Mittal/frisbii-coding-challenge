@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  bottom: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 0 var(--space-sm);
+}
+
+.header {
+  padding: var(--space-xl) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__title {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.header__action {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  color: var(--color-text-primary);
+  font-size: var(--text-md);
+  gap: var(--space-sm);
+
+  &--variations{
+     display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    transition: all var(--transition-base);
+
+    &:has(input:checked) {
+      color: var(--color-text-primary);
+      border-color: var(--color-border-focus);
+    }
+
+    &:hover {
+      background-color: var(--color-bg-hover);
+    }
+
+    input[type="radio"] {
+      accent-color: var(--color-text-primary);
+      cursor: pointer;
+    }
+  }
+  }
+}
+
+
+.customer-table {
+  padding: var(--space-md) 0;
+
+  &__head {
+    border-bottom: 2px solid var(--color-border-strong);
+  }
+
+  &__header {
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text-secondary);
+  }
+
+  &__body {
+    color: var(--color-text-primary);
+  }
+
+  &__row--body {
+    border-bottom: 1px solid var(--color-border-light);
+    transition: background-color var(--transition-base);
+
+    &:hover {
+      background-color: var(--color-bg-hover);
+      cursor: pointer;
+    }
+  }
+
+  &__cell {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-md);
+  }
+}
+
+.spinner {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-xl) 0;
+
+  &__circle {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-text-primary);
+    border-radius: 50%;
+    animation: spin 600ms linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

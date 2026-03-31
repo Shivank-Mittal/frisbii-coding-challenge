@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { NavBarItem } from '../../types/nav_item';
+import { NavBarItem } from '../../core/models/types/nav_item';
 import { TitleCasePipe } from '@angular/common';
 
 @Component({

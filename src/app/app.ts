@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavBar } from './layout/nav-bar/nav-bar';
-import { NavBarItem } from './types/nav_item';
+import { NavBarItem } from './core/models/types/nav_item';
 
 @Component({
   selector: 'frisbii-root',

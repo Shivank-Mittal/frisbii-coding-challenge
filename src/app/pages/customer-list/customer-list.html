@@ -1,0 +1,55 @@
+<section class="header">
+  <h3 class="header__title"> Search By Handle </h3>
+
+  <div class="header__action"> 
+    <div class="header__action--bar">
+      <frisbii-search-bar (value)="onSearchInputChange($event)"></frisbii-search-bar>
+    </div>
+    <div class="header__action--variations">
+      @for (variation of searchVariations; track variation) {
+        <label>
+          <input type="radio" [value]="variation" [formControl]="searchVariationControl" />
+          {{ variation | titlecase }}
+        </label>
+      }
+    </div>
+
+  </div>
+  
+</section>
+<section>
+  @if (hasError()) {
+    <frisbii-error-box [errorMessage]="errorMessage() || 'Error occurred'"></frisbii-error-box>
+  } @else if (isLoading()) {
+    <div class="spinner">
+      <div class="spinner__circle"></div>
+    </div>
+  } @else {
+    <table class="customer-table">
+      <thead class="customer-table__head">
+        <tr class="customer-table__head-row">
+          @for (column of tableColumns; track column.key) {
+            <th class="customer-table__header">{{ column.label }}</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody class="customer-table__body">
+        @for (customer of customerList(); track customer.handle) {
+          <tr class="customer-table__row--body" (click)="onCustomerSelected(customer)">
+            @for (column of tableColumns; track column.key) {
+              <td class="customer-table__cell">
+                @let columnValue = $any(customer[column.columnName]);
+                @if (column.columnName === 'created') {
+                  {{ columnValue | date: 'medium' }}
+                } @else {
+                  {{ customer[column.columnName] }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
