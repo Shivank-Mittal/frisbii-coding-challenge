@@ -1,0 +1,10 @@
+<nav class="nav">
+  <h3 class="nav__title">Frisbii</h3>
+  <div class="nav__links">
+    @for (navItem of navItems(); track navItem.route) {
+      <a class="nav__link" [routerLink]="navItem.route" routerLinkActive="nav__link--active">
+        {{ navItem.name | titlecase }}
+      </a>
+    }
+  </div>
+</nav>
