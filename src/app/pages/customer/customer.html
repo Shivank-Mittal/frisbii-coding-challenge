@@ -1,0 +1,73 @@
+@if (loading()) {
+  <p>Loading...</p>
+}
+
+@if (error()) {
+  <frisbii-error-box [errorMessage]="error()!"></frisbii-error-box>
+}
+
+@let customer = data()?.customer;
+@if (!loading() && !error() && customer) {
+  <frisbii-customer-header
+    [first_name]="customer.first_name!"
+    [last_name]="customer.last_name!"
+    [handle]="handle()"
+    [subscription_count]="subscriptionRows().length"
+    class="header">
+  </frisbii-customer-header>
+
+  <div class="contact bordered-area">
+    <div class="bordered-area__header">
+      <h3>Contact Information</h3>
+    </div>
+    <frisbii-customer-contact [contactInfo]="contactInfo()"></frisbii-customer-contact>
+  </div>
+
+  <div class="kpi bordered-area">
+    <div class="bordered-area__header">
+      <h3>Subscription KPIs</h3>
+    </div>
+    <div class="kpi-container">
+      @for (info of kpis(); track info.label) {
+        <frisbii-kpi [kpi]="info"></frisbii-kpi>
+      }
+    </div>
+  </div>
+
+  <div class="invoices bordered-area">
+    <div class="bordered-area__header">
+      <h3>Invoices</h3>
+    </div>
+
+    @if (invoiceRows().length) {
+      <frisbii-data-table [columns]="invoiceColumns" [rows]="invoiceRows()"></frisbii-data-table>
+    } @else {
+      <h3>No data found</h3>
+    }
+  </div>
+
+  <div class="subscriptions bordered-area">
+    <div class="bordered-area__header">
+      <h3>Subscriptions</h3>
+    </div>
+
+    @if (subscriptionRows().length) {
+      <frisbii-data-table
+        [columns]="subscriptionColumns"
+        [rows]="subscriptionRows()"
+        actionItemColumnName="Subscription Action">
+        <ng-template #action let-row>
+          <button class="button" (click)="onSubscriptionRowClick(row)">
+            @if (row.indicator === INDICATOR.ACTIVE) {
+              Pause
+            } @else {
+              Unpause
+            }
+          </button>
+        </ng-template>
+      </frisbii-data-table>
+    } @else {
+      <h3>No data found</h3>
+    }
+  </div>
+}

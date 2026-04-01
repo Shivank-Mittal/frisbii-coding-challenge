@@ -1,0 +1,38 @@
+:host {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.information {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+
+  &_title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-medium);
+  }
+
+  &_subtitle {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+}
+
+.subscription {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+
+  &_count {
+    color: var(--color-info-bg);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+  }
+
+  &_title {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+  }
+}

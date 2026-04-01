@@ -1,0 +1,16 @@
+:host {
+  display: inline-flex;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(99, 102, 241, 0.14);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}

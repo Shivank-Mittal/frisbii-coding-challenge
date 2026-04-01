@@ -19,6 +19,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ICustomerList } from '../../core/models/ICustomerList';
 import { ICustomer } from '../../core/models/ICustomer';
 import { ErrorBox } from '../../shared/error-box/error-box';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'frisbii-customer-list',
@@ -28,6 +29,7 @@ import { ErrorBox } from '../../shared/error-box/error-box';
 })
 export class CustomerList {
   private readonly customerService = inject(Customer);
+  private readonly router = inject(Router);
 
   protected readonly tableColumns: { key: string; label: string; columnName: keyof ICustomer }[] = [
     { key: 'handle', label: 'Handle', columnName: 'handle' },
@@ -91,7 +93,6 @@ export class CustomerList {
   }
 
   onCustomerSelected(customer: ICustomer) {
-    // Handle customer selection, e.g., navigate to customer details page
-    console.log('Selected customer:', customer);
+    this.router.navigate(['/customer', customer.handle]);
   }
 }

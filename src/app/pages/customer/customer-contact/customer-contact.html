@@ -1,0 +1,6 @@
+@for (contactItem of contactInfo() | keyvalue; track $index) {
+  <div class="contact-item">
+    <h3 class="contact-item__key">{{ contactItem.key | titlecase }}</h3>
+    <p class="contact-item__value">{{ contactItem.value }}</p>
+  </div>
+}

@@ -1,0 +1,15 @@
+<div class="information">
+  <frisbii-avatar [name]="first_name() + ' ' + last_name()"></frisbii-avatar>
+  <div>
+    <h2 class="information_title">{{ (first_name() | titlecase) + ' ' + (last_name() | titlecase) }}</h2>
+    <p class="information_subtitle">{{ handle() }}</p>
+  </div>
+</div>
+<div class="subscription">
+  <div class="subscription_count">
+    <h2>{{ subscription_count() }}</h2>
+  </div>
+  <div class="subscription_title">
+    <p>Total Subscriptions</p>
+  </div>
+</div>

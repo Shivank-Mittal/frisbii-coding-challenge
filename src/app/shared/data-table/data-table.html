@@ -1,0 +1,51 @@
+<div class="data-table__wrapper">
+  <table class="data-table">
+    <thead class="data-table__head">
+      <tr>
+        @for (col of columns(); track col.key) {
+          <th class="data-table__th">{{ $any(col.columnName) | titlecase }}</th>
+        }
+        @if (hasActionColumn()) {
+          <th class="data-table__th">{{ actionItemColumnName() }}</th>
+        }
+      </tr>
+    </thead>
+
+    <tbody class="data-table__body">
+      @for (row of rows(); track $index) {
+        <tr class="data-table__row">
+          @for (col of columns(); track col.key) {
+            @let value = $any(row[col.columnName]);
+            <td class="data-table__td">
+              @switch (col.format) {
+                @case ('date') {
+                  {{ value | date: 'dd MMM yyyy' }}
+                }
+                @case ('currency') {
+                  {{ value | currency }}
+                }
+                @case ('text') {
+                  {{ value }}
+                }
+                @case ('badge') {
+                  <div class="badge_container">
+                    <div [className]="'badge ' + value"></div>
+                    {{ value }}
+                  </div>
+                }
+                @default {
+                  {{ value }}
+                }
+              }
+            </td>
+          }
+          @if (hasActionColumn()) {
+            <td class="data-table__td-action">
+              <ng-container *ngTemplateOutlet="actionTemplate(); context: { $implicit: row }"> </ng-container>
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

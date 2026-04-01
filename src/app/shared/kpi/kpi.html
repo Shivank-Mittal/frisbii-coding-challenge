@@ -1,0 +1,9 @@
+<h3 class="header">{{ kpi().label }}</h3>
+
+<p class="value">
+  @if (kpi().format === 'currency') {
+    {{ kpi().value | currency }}
+  } @else {
+    {{ kpi().value }}
+  }
+</p>
