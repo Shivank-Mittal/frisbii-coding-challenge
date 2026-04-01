@@ -61,6 +61,11 @@
   }
 }
 
+.customer-list {
+  height: 50vh;
+  overflow-y: scroll;
+}
+
 .customer-table {
   padding: var(--space-md) 0;
 

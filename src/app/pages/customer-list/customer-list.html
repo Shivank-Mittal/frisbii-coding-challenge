@@ -15,14 +15,17 @@
     </div>
   </div>
 </section>
-<section>
+<section
+  class="customer-list"
+  frisbiiInfiniteScrollDirective
+  [disabled]="!hasMore() || isLoading()"
+  margin="100"
+  (scrolledToEnd)="onScrolledToEnd()"
+>
   @if (hasError()) {
     <frisbii-error-box [errorMessage]="errorMessage() || 'Error occurred'"></frisbii-error-box>
-  } @else if (isLoading()) {
-    <div class="spinner">
-      <div class="spinner__circle"></div>
-    </div>
-  } @else {
+  } 
+  @if(customerList().length > 0) {
     <table class="customer-table">
       <thead class="customer-table__head">
         <tr class="customer-table__head-row">
@@ -33,7 +36,7 @@
       </thead>
 
       <tbody class="customer-table__body">
-        @for (customer of customerList(); track customer.handle) {
+        @for (customer of customerList(); track customer.email) {
           <tr class="customer-table__row--body" (click)="onCustomerSelected(customer)">
             @for (column of tableColumns; track column.key) {
               <td class="customer-table__cell">
@@ -50,4 +53,10 @@
       </tbody>
     </table>
   }
+
+  @if (isLoading()) {
+    <div class="spinner">
+      <div class="spinner__circle"></div>
+    </div>
+  } 
 </section>

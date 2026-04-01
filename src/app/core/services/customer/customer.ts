@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { ICustomerList } from '../../models/ICustomerList';
 import { environment } from '../../../../environments/environment';
 import { SEARCH_VARIATIONS } from '../../models/enums/search-variations';
+import { ICustomer } from '../../models/ICustomer';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +11,10 @@ import { SEARCH_VARIATIONS } from '../../models/enums/search-variations';
 export class Customer {
   private readonly httpClient = inject(HttpClient);
   private readonly baseUrl = environment.baseApiUrl;
-  private readonly endpoint = `${this.baseUrl}/list/customer`;
+  private readonly endpoint = {
+    customerList: `${this.baseUrl}/list/customer`,
+    customer: `${this.baseUrl}/customer`,
+  };
 
   private readonly customerVariationPram = {
     [SEARCH_VARIATIONS.CONTAINS]: 'handle_contains',
@@ -18,17 +22,23 @@ export class Customer {
     [SEARCH_VARIATIONS.EXACT]: 'handle',
   };
 
-  customerList(variation: string = SEARCH_VARIATIONS.CONTAINS, handle?: string) {
-    if (!handle) {
-      return this.httpClient.get<ICustomerList>(this.endpoint);
+  customerList(variation: string = SEARCH_VARIATIONS.CONTAINS, handle?: string, nextPageToken?: string) {
+    let params = new HttpParams();
+
+    if (handle) {
+      params = params.set(this.customerVariationPram[variation as SEARCH_VARIATIONS], handle);
     }
 
-    const prams = this.getPrams(variation, handle);
-    return this.httpClient.get<ICustomerList>(this.endpoint, { params: prams });
+    if (nextPageToken) {
+      params = params.set('next_page_token', nextPageToken);
+    }
+
+    return this.httpClient.get<ICustomerList>(this.endpoint.customerList, { params });
   }
 
-  private getPrams(variation: string = SEARCH_VARIATIONS.CONTAINS, handle: string) {
-    let params = new HttpParams();
-    return params.set(this.customerVariationPram[variation as SEARCH_VARIATIONS], handle);
+  getCustomer(handle: string) {
+    const uri = `${this.endpoint.customer}/${handle}`;
+    return this.httpClient.get<ICustomer>(uri);
   }
+
 }
