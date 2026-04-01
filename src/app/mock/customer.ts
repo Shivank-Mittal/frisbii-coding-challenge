@@ -1,4 +1,6 @@
-export const customer = {
+import { ICustomer } from '../core/models/ICustomer';
+
+export const customer: ICustomer = {
   email: 'jrauprich2r@indiegogo.com',
   address: '6428 Farragut Terrace',
   address2: '12th Floor',

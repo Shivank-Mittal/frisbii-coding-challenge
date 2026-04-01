@@ -29,6 +29,6 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       const message = mapApiError(error);
       toast.error(message);
       return throwError(() => error);
-    })
+    }),
   );
 };

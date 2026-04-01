@@ -12,6 +12,7 @@ describe('Avatar', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(Avatar);
+    fixture.componentRef.setInput('name', 'John Doe');
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

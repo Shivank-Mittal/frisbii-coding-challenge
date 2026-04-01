@@ -22,7 +22,11 @@ export class Customer {
     [SEARCH_VARIATIONS.EXACT]: 'handle',
   };
 
-  customerList(variation: string = SEARCH_VARIATIONS.CONTAINS, handle?: string, nextPageToken?: string) {
+  customerList(
+    variation: string = SEARCH_VARIATIONS.CONTAINS,
+    handle?: string,
+    nextPageToken?: string,
+  ) {
     let params = new HttpParams();
 
     if (handle) {
@@ -40,5 +44,4 @@ export class Customer {
     const uri = `${this.endpoint.customer}/${handle}`;
     return this.httpClient.get<ICustomer>(uri);
   }
-
 }

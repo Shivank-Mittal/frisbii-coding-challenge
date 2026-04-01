@@ -20,12 +20,11 @@
   frisbiiInfiniteScrollDirective
   [disabled]="!hasMore() || isLoading()"
   margin="100"
-  (scrolledToEnd)="onScrolledToEnd()"
->
+  (scrolledToEnd)="onScrolledToEnd()">
   @if (hasError()) {
     <frisbii-error-box [errorMessage]="errorMessage() || 'Error occurred'"></frisbii-error-box>
-  } 
-  @if(customerList().length > 0) {
+  }
+  @if (customerList().length > 0) {
     <table class="customer-table">
       <thead class="customer-table__head">
         <tr class="customer-table__head-row">
@@ -58,5 +57,5 @@
     <div class="spinner">
       <div class="spinner__circle"></div>
     </div>
-  } 
+  }
 </section>

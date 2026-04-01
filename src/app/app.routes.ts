@@ -12,6 +12,11 @@ export const routes: Routes = [
       import('./pages/customer-list/customer-list').then((component) => component.CustomerList),
   },
   {
+    path: 'home',
+    loadComponent: () =>
+      import('./pages/home/home').then((component) => component.Home),
+  },
+  {
     path: '**',
     loadComponent: () =>
       import('./pages/not-found/not-found').then((component) => component.NotFound),

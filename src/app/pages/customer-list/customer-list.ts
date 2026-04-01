@@ -15,7 +15,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ICustomer } from '../../core/models/ICustomer';
 import { ErrorBox } from '../../shared/error-box/error-box';
 import { Router } from '@angular/router';
@@ -23,7 +23,14 @@ import { InfiniteScrollDirective } from '../../core/directives/infinite-scroll-d
 
 @Component({
   selector: 'frisbii-customer-list',
-  imports: [SearchBar, ReactiveFormsModule, TitleCasePipe, ErrorBox, DatePipe, InfiniteScrollDirective],
+  imports: [
+    SearchBar,
+    ReactiveFormsModule,
+    TitleCasePipe,
+    ErrorBox,
+    DatePipe,
+    InfiniteScrollDirective,
+  ],
   templateUrl: './customer-list.html',
   styleUrl: './customer-list.scss',
 })
@@ -72,22 +79,27 @@ export class CustomerList {
   private readonly currentVariation = signal<SEARCH_VARIATIONS>(SEARCH_VARIATIONS.CONTAINS);
 
   constructor() {
-    combineLatest([this.query$, this.searchVariationValue$]).pipe(
-      tap(() => this.reset()),
-      switchMap(([query, variation]) => this.fetchPage(query, variation, null)),
-      takeUntilDestroyed()
-    ).subscribe();
+    combineLatest([this.query$, this.searchVariationValue$])
+      .pipe(
+        tap(() => this.reset()),
+        switchMap(([query, variation]) => this.fetchPage(query, variation, null)),
+        takeUntilDestroyed(),
+      )
+      .subscribe();
 
-    this.loadMore$.pipe(
-      switchMap(() => this.fetchPage(
-        untracked(() => this.currentQuery()),
-        untracked(() => this.currentVariation()),
-        untracked(() => this.nextPageToken()),
-      )),
-      takeUntilDestroyed(),
-    ).subscribe();
+    this.loadMore$
+      .pipe(
+        switchMap(() =>
+          this.fetchPage(
+            untracked(() => this.currentQuery()),
+            untracked(() => this.currentVariation()),
+            untracked(() => this.nextPageToken()),
+          ),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe();
   }
-
 
   // handlers
   onSearchInputChange(value: string) {
@@ -131,5 +143,3 @@ export class CustomerList {
     this.errorMessage.set(null);
   }
 }
-
-

@@ -3,9 +3,9 @@ import { Directive, ElementRef, inject, input, OnDestroy, OnInit, output } from 
 @Directive({
   selector: '[frisbiiInfiniteScrollDirective]',
 })
-export class InfiniteScrollDirective implements OnInit, OnDestroy  {
-  disabled = input(false)
-  margin =  input('', {transform: (value:string) => this.parseRootMargin(value)});
+export class InfiniteScrollDirective implements OnInit, OnDestroy {
+  disabled = input(false);
+  margin = input('', { transform: (value: string) => this.parseRootMargin(value) });
   scrolledToEnd = output<void>();
 
   private readonly element = inject(ElementRef<HTMLElement>);
